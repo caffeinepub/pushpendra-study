@@ -1,0 +1,235 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Primary brand blue #1E73BE */
+    --primary: 0.546 0.14 250.3;
+    --primary-foreground: 1.0 0.0 89.9;
+    /* Deep navy #0B2F4A */
+    --navy: 0.295 0.063 245.4;
+    /* Page background #F3F7FB */
+    --background: 0.974 0.007 247.9;
+    /* Foreground text #0F172A */
+    --foreground: 0.208 0.04 265.8;
+    /* Card white */
+    --card: 1.0 0.0 89.9;
+    --card-foreground: 0.208 0.04 265.8;
+    /* Popover */
+    --popover: 1.0 0.0 89.9;
+    --popover-foreground: 0.208 0.04 265.8;
+    /* Secondary */
+    --secondary: 0.935 0.032 255.6;
+    --secondary-foreground: 0.295 0.063 245.4;
+    /* Muted text #5B6B7A */
+    --muted: 0.945 0.013 244.3;
+    --muted-foreground: 0.52 0.031 246.7;
+    /* Accent */
+    --accent: 0.935 0.032 255.6;
+    --accent-foreground: 0.295 0.063 245.4;
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1.0 0.0 89.9;
+    /* Border #E6EEF5 */
+    --border: 0.945 0.013 244.3;
+    --input: 0.945 0.013 244.3;
+    --ring: 0.546 0.14 250.3;
+    /* Chart colors */
+    --chart-1: 0.546 0.14 250.3;
+    --chart-2: 0.6 0.118 161.1;
+    --chart-3: 0.577 0.245 27.325;
+    --chart-4: 0.7 0.15 83.8;
+    --chart-5: 0.65 0.18 290.0;
+    /* Sidebar */
+    --sidebar: 1.0 0.0 89.9;
+    --sidebar-foreground: 0.208 0.04 265.8;
+    --sidebar-primary: 0.546 0.14 250.3;
+    --sidebar-primary-foreground: 1.0 0.0 89.9;
+    --sidebar-accent: 0.935 0.032 255.6;
+    --sidebar-accent-foreground: 0.295 0.063 245.4;
+    --sidebar-border: 0.945 0.013 244.3;
+    --sidebar-ring: 0.546 0.14 250.3;
+    /* Pastel tiles */
+    --mint: 0.947 0.03 161.1;
+    --ltblue: 0.935 0.032 255.6;
+    --ltred: 0.917 0.042 18.0;
+    --beige: 0.962 0.038 83.8;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(0.295 0.063 245.4) 0%,
+      oklch(0.546 0.14 250.3) 100%
+    );
+  }
+
+  .gradient-splash {
+    background: linear-gradient(
+      135deg,
+      oklch(0.208 0.04 265.8) 0%,
+      oklch(0.295 0.063 245.4) 50%,
+      oklch(0.546 0.14 250.3) 100%
+    );
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer;
+  }
+
+  .section-card-blue {
+    background: linear-gradient(
+      135deg,
+      oklch(0.546 0.14 250.3) 0%,
+      oklch(0.48 0.15 255.0) 100%
+    );
+  }
+
+  .section-card-green {
+    background: linear-gradient(
+      135deg,
+      oklch(0.6 0.13 161.1) 0%,
+      oklch(0.54 0.14 165.0) 100%
+    );
+  }
+
+  .section-card-orange {
+    background: linear-gradient(
+      135deg,
+      oklch(0.68 0.18 55.0) 0%,
+      oklch(0.62 0.19 40.0) 100%
+    );
+  }
+
+  .section-card-purple {
+    background: linear-gradient(
+      135deg,
+      oklch(0.58 0.16 290.0) 0%,
+      oklch(0.52 0.17 295.0) 100%
+    );
+  }
+
+  .section-card-red {
+    background: linear-gradient(
+      135deg,
+      oklch(0.6 0.2 20.0) 0%,
+      oklch(0.54 0.21 15.0) 100%
+    );
+  }
+
+  .section-card-yellow {
+    background: linear-gradient(
+      135deg,
+      oklch(0.75 0.16 83.8) 0%,
+      oklch(0.69 0.17 75.0) 100%
+    );
+  }
+}
+
+/* Loading progress bar animation */
+@keyframes progress-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.progress-animate {
+  animation: progress-fill 5s linear forwards;
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.9 0.02 250.0) 25%,
+    oklch(0.95 0.01 250.0) 50%,
+    oklch(0.9 0.02 250.0) 75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* Pulse glow for splash */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Fade in up animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.fade-in-up-delay-1 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+.fade-in-up-delay-2 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+.fade-in-up-delay-3 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
